@@ -1,0 +1,11 @@
+/* ---------- The letter, lying on the table ---------- */
+.table{position:relative;background:var(--cloth);transition:background-color .7s;z-index:3;padding:0 18px 84px;text-align:center}
+.letter{max-width:620px;margin:0 auto;padding:clamp(28px,6vw,52px) clamp(24px,7vw,60px) clamp(30px,6vw,48px);background:var(--paper);color:var(--plum);text-align:left;border-radius:6px;box-shadow:0 14px 34px #1d092b59}
+.date{font-size:1.05rem;color:#7a2350}
+.letter h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,8vw,3rem);line-height:1.15;color:var(--magenta);margin:10px 0 14px}
+.msg{font-size:clamp(1.2rem,4.6vw,1.4rem);line-height:1.6;text-wrap:pretty}
+.from{margin-top:28px;font-size:1.15rem}
+.sig{font-family:var(--display);font-size:clamp(2.8rem,12vw,4rem);line-height:1.1;color:var(--teal);display:flex;align-items:center;gap:.22em}
+.sig svg{width:.6em;height:.6em;fill:var(--magenta);animation:beat 1.5s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.2)}24%{transform:scale(1.02)}}
+footer{margin-top:32px;font-size:1.1rem}

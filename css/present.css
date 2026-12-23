@@ -1,0 +1,24 @@
+/* ---------- The present ---------- */
+.gift{display:none}
+.js .gift{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer;color:var(--plum)}
+.half{position:absolute;top:0;bottom:0;width:50.2%;background-color:var(--teal);background-image:url("../images/wrapping-paper.svg");background-size:150px 150px;transition:transform .95s cubic-bezier(.65,0,.25,1) .42s}
+.half.l{left:0;background-position:right top}
+.half.r{right:0;background-position:left top}
+.half::after,.rib{content:"";position:absolute;background:var(--marigold);box-shadow:inset 0 0 0 6px #f0a800,0 3px 14px #0003}
+.half::after{left:-10px;right:-10px;top:calc(var(--knot) - 27px);height:54px;box-shadow:inset 0 6px #f0a800,inset 0 -6px #f0a800,0 4px 10px #0003}
+.rib{top:-10px;bottom:-10px;left:50%;width:54px;margin-left:-27px;transform-origin:50% 100%;transition:transform .45s ease-in .1s}
+.gift{--knot:33svh}
+.bow{position:absolute;left:50%;top:var(--knot);width:clamp(210px,58vw,330px);transform:translate(-50%,-54%);transition:transform .6s ease-in;filter:drop-shadow(0 6px 8px #0004)}
+.tag{position:absolute;left:50%;top:calc(var(--knot) + 74px);width:min(300px,82vw);padding:44px 22px 26px;background:var(--paper);text-align:center;border-radius:8px;clip-path:polygon(17% 0,83% 0,100% 13%,100% 100%,0 100%,0 13%);transform:translateX(-50%) rotate(-2.5deg);transition:transform .65s ease-in .04s}
+.tag::before{content:"";position:absolute;top:15px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--marigold)}
+.tag p{font-size:1.2rem}
+.tag .to{font-family:var(--display);font-size:4.3rem;line-height:1;color:var(--magenta);margin:2px 0 4px}
+.tag .btn{width:100%;margin:18px 0 14px}
+.tag small{display:block;font-size:1.05rem}
+.gift .btn:focus-visible{outline-color:var(--plum);outline-offset:3px}
+.open .rib{transform:scaleY(0)}
+.open .bow{transform:translate(-50%,110vh) rotate(24deg)}
+.open .tag{transform:translate(-50%,100vh) rotate(-14deg)}
+.open .half.l{transform:translateX(-104%) rotate(-3deg)}
+.open .half.r{transform:translateX(104%) rotate(3deg)}
+@media(max-height:560px){.gift{--knot:13svh}.tag{top:calc(var(--knot) + 34px);padding-top:38px}.tag .to{font-size:3rem}}
