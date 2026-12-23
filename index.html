@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>Happy Birthday Aoun — From Zain</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3c205e 0%,#17102f 45%,#080713 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d9b8ff 1px,transparent 1.5px);background-size:73px 73px,113px 113px;background-position:0 0,35px 50px;opacity:.3;animation:stars 4s ease-in-out infinite alternate}
+@keyframes stars{to{opacity:.7}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:38px 20px 55px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#f6d58a}
+h1{font-family:Georgia,serif;font-size:clamp(48px,12vw,88px);line-height:.98;margin:25px 0 8px;background:linear-gradient(100deg,#fff1b8,#e9b8ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 17px #d69cff66)}
+.intro{font-size:14px;letter-spacing:2px;color:#d9cce9}
+.name{font-family:Georgia,serif;font-size:clamp(54px,15vw,105px);font-weight:bold;letter-spacing:8px;margin:22px 0 4px;color:#fff;text-shadow:0 0 12px #e5b7ff,0 0 35px #bd72ff,0 0 65px #8c4dce;animation:pulse 2.5s infinite alternate}
+@keyframes pulse{to{text-shadow:0 0 20px #fff,0 0 48px #d78aff,0 0 85px #9a55f0}}
+.sparkle{font-size:25px;color:#ffdb8a;letter-spacing:18px}
+.card{max-width:570px;margin:25px auto 0;padding:30px 24px;border:1px solid #e8c78388;border-radius:25px;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:0 18px 60px #0007,inset 0 0 35px #e5b8ff0c;backdrop-filter:blur(10px)}
+.cake{font-size:86px;margin:2px 0 12px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 20px #ff9bce55)}
+@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+.card h2{font-family:Georgia,serif;font-size:29px;color:#f8d98e;margin:4px 0 14px}
+.msg{font-size:15px;line-height:1.85;color:#eee5f6;margin:0}
+.date{display:inline-block;margin-top:23px;padding:12px 17px;border:1px solid #e9c77f88;border-radius:30px;color:#f9df9d;font-size:12px;letter-spacing:1.2px}
+.from{margin:31px 0 8px;font-size:11px;letter-spacing:4px;color:#cdbbdc}
+.signature{font-family:Georgia,serif;font-size:39px;letter-spacing:5px;color:#f8d98e;text-shadow:0 0 18px #e3b46d66}
+button{margin-top:25px;padding:14px 23px;border:0;border-radius:30px;background:linear-gradient(100deg,#f6d58a,#e5a9e9);color:#24132e;font-weight:700;font-size:14px;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 26px #d59ae955}
+button:active{transform:scale(.97)}
+footer{margin-top:30px;color:#a99ab9;font-size:10px;letter-spacing:3px}
+.balloon{position:fixed;bottom:-100px;font-size:42px;opacity:.7;z-index:0;animation:rise linear infinite}
+.b1{left:7%;animation-duration:16s}.b2{left:25%;animation-duration:19s;animation-delay:4s}.b3{right:8%;animation-duration:17s;animation-delay:2s}.b4{right:26%;animation-duration:21s;animation-delay:6s}
+@keyframes rise{to{transform:translateY(-120vh) rotate(20deg)}}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall 3.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+@media(max-width:420px){.wrap{padding-top:30px}.card{padding:25px 18px}.msg{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="balloon b1">🎈</div><div class="balloon b2">🎈</div><div class="balloon b3">🎈</div><div class="balloon b4">🎈</div>
+<main class="wrap">
+  <div class="eyebrow">A special day · A special person</div>
+  <h1>Happy<br>Birthday</h1>
+  <div class="intro">THIS CELEBRATION IS FOR</div>
+  <div class="name">AOUN</div>
+  <div class="sparkle">✦ ✧ ✦</div>
+  <section class="card">
+    <div class="cake">🎂</div>
+    <h2>Dear Aoun,</h2>
+    <p class="msg">May your birthday bring you endless smiles, amazing memories and beautiful surprises. May every new day open the door to success, happiness and good health. Keep shining, keep growing, and never stop being your wonderful self. Have an unforgettable birthday! 🥳</p>
+    <div class="date">📅 24 DECEMBER 2026 · THURSDAY</div>
+  </section>
+  <div class="from">A BIRTHDAY WISH FROM</div>
+  <div class="signature">ZAIN ❤️</div>
+  <button onclick="celebrate()">✨ Make a Birthday Wish</button>
+  <footer>MADE WITH FRIENDSHIP & GOOD VIBES</footer>
+</main>
+<script>
+function celebrate(){
+ const bits=['✨','🎉','💜','💛','🎊','⭐','💖'];
+ for(let i=0;i<75;i++){
+  const el=document.createElement('span');el.className='confetti';
+  el.textContent=bits[Math.floor(Math.random()*bits.length)];
+  el.style.left=Math.random()*100+'vw';el.style.animationDelay=(Math.random()*1.1)+'s';
+  el.style.fontSize=(13+Math.random()*18)+'px';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5200);
+ }
+}
+</script>
+</body>
+</html>
