@@ -1,0 +1,24 @@
+/* ---------- A wish for every month: bunting hung on a long rope ---------- */
+.months{background:var(--cream);color:var(--plum);padding:clamp(76px,13vw,130px) 18px 0;overflow:hidden}
+.months header{max-width:720px;margin:0 auto;text-align:center}
+.months .big{color:var(--magenta)}
+.rope{position:relative;list-style:none;margin:48px auto 0;padding:26px 0 70px;max-width:980px}
+.rope::before{content:"";position:absolute;top:0;bottom:0;left:0;width:16px;background:url("../images/rope.svg") 0 0/16px 64px repeat-y}
+.rope li{display:grid;grid-template-columns:138px 1fr;align-items:center;gap:12px;padding-left:9px;min-height:122px}
+.rope p{font-size:clamp(1.25rem,4.8vw,1.5rem);line-height:1.35;text-wrap:balance}
+.flag{display:flex;align-items:center;height:98px;padding-left:15px;background:var(--c);color:var(--t,var(--cream));font-family:var(--display);font-size:1.75rem;line-height:1;clip-path:polygon(0 0,100% 50%,0 100%);transform-origin:0 50%}
+.rope li:nth-child(5n+1){--c:var(--magenta)}
+.rope li:nth-child(5n+2){--c:var(--teal)}
+.rope li:nth-child(5n+3){--c:var(--marigold);--t:var(--plum)}
+.rope li:nth-child(5n+4){--c:#7b35a8}
+.rope li:nth-child(5n){--c:#ff7a3d;--t:var(--plum)}
+.js .flag{transform:perspective(500px) rotateY(88deg)}
+.js .in .flag{transform:none;animation:unfurl 1.3s ease-out}
+@keyframes unfurl{0%{transform:perspective(500px) rotateY(88deg)}35%{transform:perspective(500px) rotateY(-24deg)}60%{transform:perspective(500px) rotateY(15deg)}80%{transform:perspective(500px) rotateY(-7deg)}100%{transform:perspective(500px) rotateY(0)}}
+@media(min-width:800px){
+  .rope::before{left:50%;margin-left:-8px}
+  .rope li{width:50%;margin-left:50%;grid-template-columns:176px 1fr;padding-left:2px;min-height:112px}
+  .flag{height:124px;font-size:2.2rem;padding-left:20px}
+  .rope li:nth-child(even){margin-left:0;padding:0 2px 0 0;grid-template-columns:1fr 176px;text-align:right}
+  .rope li:nth-child(even) .flag{order:2;clip-path:polygon(100% 0,0 50%,100% 100%);justify-content:flex-end;padding:0 20px 0 0;transform-origin:100% 50%}
+}

@@ -1,0 +1,34 @@
+/* Fonts live in /fonts (SIL Open Font License, see the licence files there) */
+@font-face{font-family:"Shrikhand";font-weight:400;font-display:swap;src:url("../fonts/shrikhand.woff2") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url("../fonts/alegreya-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url("../fonts/alegreya-sans-700.woff2") format("woff2")}
+
+:root{
+  --plum:#260d38; --marigold:#ffc234; --magenta:#cf1259; --teal:#0b7f7c; --cream:#fff4dc; --paper:#fffaf0;
+  --display:"Shrikhand",Georgia,serif; --body:"Alegreya Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  /* room colours: candlelit */
+  --wall:#1d092b; --cloth:#43123f; --title:#ffe3a3; --name:var(--marigold); --shade:1; --glow:1;
+}
+[data-lights="on"]{--wall:var(--marigold);--cloth:var(--magenta);--title:var(--plum);--name:var(--magenta);--shade:0;--glow:0}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#12051c}
+body{margin:0;font-family:var(--body);color:var(--cream);background:#12051c;-webkit-tap-highlight-color:transparent}
+body.wrapped{overflow:hidden}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+
+.btn{border:0;border-radius:999px;min-height:54px;padding:12px 28px;background:var(--marigold);color:var(--plum);font-weight:700;font-size:1.2rem;box-shadow:0 5px 0 #b97a06;transition:transform .12s,box-shadow .12s,background-color .2s}
+@media(hover:hover){.btn:hover{background:#ffd062}}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a06}
+
+/* ---------- Sound button, confetti layer, helpers ---------- */
+.sound{position:fixed;z-index:10;top:calc(14px + env(safe-area-inset-top));right:14px;width:50px;height:50px;border-radius:50%;border:2px solid var(--cream);background:var(--plum);color:var(--cream);display:grid;place-items:center;padding:0}
+.sound svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound[aria-pressed="true"] .off,.sound[aria-pressed="false"] .on{display:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}

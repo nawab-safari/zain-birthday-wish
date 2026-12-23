@@ -1,0 +1,16 @@
+/* ---------- Sunset, then fireworks ---------- */
+.finale{background:#12051c;text-align:center}
+.dusk{height:62svh;min-height:380px;background:linear-gradient(var(--cream),#ffd07a 22%,#ff9152 42%,#d93a72 62%,#6b2069 81%,#1d092b)}
+.sky{position:relative;height:100svh;min-height:560px;margin-top:-1px;overflow:hidden;background:#1d092b url("../images/stars.svg") 50% 0/900px 900px;cursor:pointer;touch-action:manipulation}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky .words{position:relative;z-index:1;padding:clamp(36px,9svh,84px) 70px 0;pointer-events:none}
+.sky .big{color:var(--marigold)}
+.roofs{position:absolute;left:50%;bottom:-1px;width:1600px;height:240px;transform:translateX(-50%);pointer-events:none}
+@media(min-width:1600px){.roofs{width:100%;height:auto}}
+.bye{padding:30px 20px 46px;color:var(--cream)}
+.bye .last{font-family:var(--display);font-size:clamp(1.8rem,7.4vw,3rem);line-height:1.2;text-wrap:balance}
+.bye .lead{margin-top:10px}
+.again{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;margin-top:30px}
+.btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+@media(hover:hover){.btn.line:hover{background:#fff4dc22}}
+html:not(.js) .again{display:none}
